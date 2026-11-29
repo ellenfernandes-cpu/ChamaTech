@@ -1,9 +1,13 @@
-# Configuração inicial (Ana Clara pode ampliar)
 global:
   scrape_interval: 15s
+  evaluation_interval: 15s
 
 scrape_configs:
-  - job_name: "chamatech-api"
-    metrics_path: /metrics/
+  - job_name: "prometheus"
     static_configs:
-      - targets: ["api:8000"]
+      - targets: ["localhost:9090"]
+
+  - job_name: "chamatech-backend"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["backend:8000", "chamatech-backend:8000", "host.docker.internal:8000"]

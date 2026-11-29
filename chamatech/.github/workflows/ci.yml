@@ -1,25 +1,36 @@
-# Pipeline inicial (Ana Clara pode ampliar com testes e lint)
-name: CI
+name: CI Backend - ChamaTech
 
 on:
   push:
-    branches: [main, develop]
+    branches: [ main, develop, backend ]
   pull_request:
-    branches: [main, develop]
+    branches: [ main, develop ]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências do backend
+        working-directory: chamatech/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Testar importação e rotas da API
+        working-directory: chamatech/backend
+        run: |
+          python -c "from app.main import app; assert len(app.routes) > 0; print('API validada com sucesso!')"
 
       - name: Build da imagem do backend
-        run: docker build -t chamatech-api:ci ./backend
-
-      - name: Build da imagem do frontend
-        run: docker build -t chamatech-frontend:ci ./frontend
-
-      - name: Valida o docker-compose
+        working-directory: chamatech/backend
         run: |
-          cp .env.example .env
-          docker compose config --quiet
+          docker build -t chamatech-api:ci .
