@@ -1,4 +1,4 @@
-import os
+﻿import os
 from datetime import datetime, timedelta, timezone
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -8,7 +8,13 @@ from sqlalchemy.orm import Session
 from .database import get_db
 from . import models
 
-SECRET_KEY = os.getenv("SECRET_KEY", "chamatech-chave-secreta-devops-2026")
+APP_ENV = os.getenv("APP_ENV", "dev").lower()
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    if APP_ENV == "production":
+        raise RuntimeError("A variável SECRET_KEY precisa ser configurada em produção.")
+    SECRET_KEY = "chamatech-chave-secreta-devops-2026"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 horas
 

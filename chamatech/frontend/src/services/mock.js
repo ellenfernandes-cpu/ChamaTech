@@ -1,3 +1,4 @@
+import { artigosFAQIniciais } from "./faq";
 const DB_KEY = "chamatech_react_db";
 
 const usuariosIniciais = [
@@ -26,6 +27,10 @@ function obterBanco() {
   if (bancoSalvo) {
     const banco = JSON.parse(bancoSalvo);
 
+    if (!banco.artigosFAQ) {
+      banco.artigosFAQ = artigosFAQIniciais;
+    }
+
     const atendente = banco.usuarios.find(
       (usuario) => usuario.email === "atendente@chamatech.com"
     );
@@ -42,10 +47,9 @@ function obterBanco() {
       if (!atendente.matricula) {
         atendente.matricula = "AT-002";
       }
-
-      salvarBanco(banco);
     }
 
+    salvarBanco(banco);
     return banco;
   }
 
@@ -53,10 +57,10 @@ function obterBanco() {
     usuarios: usuariosIniciais,
     chamados: [],
     comentarios: [],
+    artigosFAQ: artigosFAQIniciais,
   };
 
-  localStorage.setItem(DB_KEY, JSON.stringify(bancoInicial));
-
+  salvarBanco(bancoInicial);
   return bancoInicial;
 }
 
@@ -307,5 +311,24 @@ export const Mock = {
     salvarBanco(banco);
 
     return novoComentario;
+  },
+
+  // LISTAR ARTIGOS DA CENTRAL DE AJUDA
+  listarFAQ({ busca = "", categoria = "" } = {}) {
+    const banco = obterBanco();
+    const termo = busca.trim().toLowerCase();
+
+    return banco.artigosFAQ.filter((artigo) => {
+      const correspondeBusca =
+        !termo ||
+        artigo.pergunta.toLowerCase().includes(termo) ||
+        artigo.resposta.toLowerCase().includes(termo);
+
+      const correspondeCategoria =
+        !categoria ||
+        artigo.categoria.toLowerCase() === categoria.trim().toLowerCase();
+
+      return correspondeBusca && correspondeCategoria;
+    });
   },
 };

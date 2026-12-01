@@ -9,6 +9,7 @@ import Chamados from "./pages/Chamados";
 import NovoChamado from "./pages/NovoChamado";
 import DetalheChamado from "./pages/DetalheChamado";
 import Perfil from "./pages/Perfil";
+import Ajuda from "./pages/Ajuda";
 
 function RotaProtegida({ children }) {
   const { usuario } = useAuth();
@@ -38,6 +39,8 @@ function App() {
           usuario ? <Navigate to="/dashboard" replace /> : <Cadastro />
         }
       />
+
+      <Route path="/ajuda" element={<Ajuda />} />
 
       <Route
         path="/dashboard"

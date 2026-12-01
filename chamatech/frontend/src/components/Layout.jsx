@@ -41,6 +41,10 @@ function Layout({ children }) {
               {ehAtendente ? "Todos os chamados" : "Meus chamados"}
             </NavLink>
 
+            <NavLink to="/ajuda" className="sidebar-link">
+              Central de Ajuda
+            </NavLink>
+
             {!ehAtendente && (
             <>
             <NavLink to="/novo-chamado" className="sidebar-link">

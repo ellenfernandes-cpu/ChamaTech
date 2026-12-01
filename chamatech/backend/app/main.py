@@ -1,3 +1,4 @@
+import os
 import time
 from typing import List, Optional
 from fastapi import FastAPI, Depends, HTTPException, status, Request, Response
@@ -16,9 +17,25 @@ app = FastAPI(
     version="1.0.0",
 )
 
+APP_ENV = os.getenv("APP_ENV", "dev").lower()
+
+if APP_ENV == "production":
+    FRONTEND_ORIGINS = [
+        origem.strip()
+        for origem in os.getenv("FRONTEND_ORIGINS", "").split(",")
+        if origem.strip()
+    ]
+    if not FRONTEND_ORIGINS:
+        raise RuntimeError("Configure FRONTEND_ORIGINS em produção.")
+else:
+    FRONTEND_ORIGINS = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=FRONTEND_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -51,23 +68,26 @@ async def metrics_middleware(request: Request, call_next):
 def inicializar_dados_padrao():
     db = SessionLocal()
     try:
-        if not db.query(models.Usuario).filter_by(email="cliente@chamatech.com").first():
-            db.add(models.Usuario(
-                nome="Cliente Teste",
-                email="cliente@chamatech.com",
-                senha_hash=auth.gerar_hash_senha("123456"),
-                perfil="cliente",
-            ))
-        if not db.query(models.Usuario).filter_by(email="atendente@chamatech.com").first():
-            db.add(models.Usuario(
-                nome="Atendente Teste",
-                email="atendente@chamatech.com",
-                senha_hash=auth.gerar_hash_senha("123456"),
-                perfil="atendente",
-                cargo="Atendente de Suporte",
-                setor="Suporte Técnico",
-                matricula="AT-002",
-            ))
+        # Contas de teste somente no ambiente de desenvolvimento
+        if os.getenv("APP_ENV", "dev").lower() != "production":
+            if not db.query(models.Usuario).filter_by(email="cliente@chamatech.com").first():
+                db.add(models.Usuario(
+                    nome="Cliente Teste",
+                    email="cliente@chamatech.com",
+                    senha_hash=auth.gerar_hash_senha("123456"),
+                    perfil="cliente",
+                ))
+            if not db.query(models.Usuario).filter_by(email="atendente@chamatech.com").first():
+                db.add(models.Usuario(
+                    nome="Atendente Teste",
+                    email="atendente@chamatech.com",
+                    senha_hash=auth.gerar_hash_senha("123456"),
+                    perfil="atendente",
+                    cargo="Atendente de Suporte",
+                    setor="Suporte Técnico",
+                    matricula="AT-002",
+                ))
+
         # Cadastra os artigos do FAQ apenas se a tabela estiver vazia
         if db.query(models.ArtigoFAQ).count() == 0:
             db.add_all([
@@ -298,7 +318,6 @@ def listar_artigos_faq(
     busca: Optional[str] = None,
     categoria: Optional[str] = None,
     db: Session = Depends(get_db),
-    usuario: models.Usuario = Depends(auth.obter_usuario_atual),
 ):
     query = db.query(models.ArtigoFAQ)
 

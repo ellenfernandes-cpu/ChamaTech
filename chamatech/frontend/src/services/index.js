@@ -24,6 +24,8 @@ const ServicoMock = {
 
   listarChamados: async () => atraso(Mock.listarChamados(usuarioAtual())),
 
+  listarFAQ: async (filtros = {}) => atraso(Mock.listarFAQ(filtros)),
+
   criarChamado: async (dados) =>
     atraso(Mock.criarChamado(usuarioAtual(), dados)),
 

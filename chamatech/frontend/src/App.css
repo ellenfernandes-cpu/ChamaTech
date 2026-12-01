@@ -1441,3 +1441,339 @@ button { cursor: pointer; }
     animation: none !important;
   }
 }
+/* ===== CENTRAL DE AJUDA CHAMATECH ===== */
+
+.ajuda-container {
+  min-height: 100vh;
+  background: var(--bg, #f2f4f8);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.ajuda-header {
+  min-height: 76px;
+  padding: 16px max(6%, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.ajuda-brand {
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.ajuda-brand span {
+  color: var(--accent);
+}
+
+.ajuda-header-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.ajuda-header-links a {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ajuda-header-links a:hover {
+  color: var(--accent);
+}
+
+.ajuda-header-links .ajuda-register-link {
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+}
+
+.ajuda-header-links .ajuda-register-link:hover {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.ajuda-hero {
+  padding: 76px 20px 68px;
+  text-align: center;
+  background: #edf2ff;
+}
+
+.ajuda-eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.ajuda-hero h1 {
+  margin: 14px 0 10px;
+  color: var(--ink);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.ajuda-hero p {
+  max-width: 540px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ajuda-search {
+  width: min(100%, 600px);
+  margin: 30px auto 0;
+}
+
+.ajuda-search input {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 5px 18px rgba(15, 29, 69, 0.06);
+}
+
+.ajuda-search input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus);
+}
+
+.ajuda-content {
+  width: min(100% - 40px, 850px);
+  margin: 0 auto;
+  padding: 54px 0 60px;
+}
+
+.ajuda-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.ajuda-list-heading h2 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 23px;
+}
+
+.ajuda-list-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ajuda-list-heading select {
+  min-height: 42px;
+  max-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.ajuda-faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ajuda-faq-item {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15, 29, 69, 0.035);
+}
+
+.ajuda-faq-item summary {
+  min-height: 64px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ajuda-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ajuda-faq-item summary:hover {
+  color: var(--accent);
+}
+
+.ajuda-faq-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: 400;
+  transition: transform 0.2s ease;
+}
+
+.ajuda-faq-item[open] .ajuda-faq-icon {
+  transform: rotate(45deg);
+}
+
+.ajuda-faq-answer {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.ajuda-category {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #edf2ff;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ajuda-faq-answer p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ajuda-message,
+.ajuda-error,
+.ajuda-empty {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.ajuda-error {
+  color: #b42318;
+}
+
+.ajuda-empty h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.ajuda-empty p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ajuda-contact {
+  padding: 48px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.ajuda-contact h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 24px;
+}
+
+.ajuda-contact p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ajuda-contact-button {
+  display: inline-flex;
+  min-height: 46px;
+  padding: 12px 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.ajuda-contact-button:hover {
+  background: var(--accent-hover);
+}
+
+.ajuda-footer {
+  padding: 22px;
+  background: var(--ink);
+  color: #dce4f8;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .ajuda-header {
+    padding: 15px 18px;
+  }
+
+  .ajuda-header-links {
+    gap: 12px;
+  }
+
+  .ajuda-header-links a {
+    font-size: 12px;
+  }
+
+  .ajuda-header-links .ajuda-register-link {
+    padding: 9px 11px;
+  }
+
+  .ajuda-hero {
+    padding: 55px 20px;
+  }
+
+  .ajuda-content {
+    padding: 38px 0;
+  }
+
+  .ajuda-list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ajuda-list-heading select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ajuda-faq-item summary {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .ajuda-faq-answer {
+    padding: 0 16px 16px;
+  }
+}
