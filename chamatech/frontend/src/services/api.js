@@ -132,4 +132,15 @@ export const Api = {
     });
     return normalizarComentario(criado);
   },
+
+  async listarFAQ({ busca = "", categoria = "" } = {}) {
+    const params = new URLSearchParams();
+
+    if (busca.trim()) params.set("busca", busca.trim());
+    if (categoria.trim()) params.set("categoria", categoria.trim());
+
+    const query = params.toString();
+    return requisicao(`/faq${query ? `?${query}` : ""}`);
+  },
+
 };

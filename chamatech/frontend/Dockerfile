@@ -1,11 +1,25 @@
+﻿# ---------- Estágio 1: build do React/Vite ----------
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+
+ENV VITE_USE_MOCK=false
+ENV VITE_API_URL=/api
+
+RUN npm run build
+
+# ---------- Estágio 2: servidor Nginx ----------
 FROM nginx:1.27-alpine
 
-# Substitui a configuração padrão do Nginx pela nossa
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copia os arquivos estáticos (HTML, CSS, JS) da Isadora
-COPY src/ /usr/share/nginx/html/
+COPY --from=builder /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 80
 
-HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost/ >/dev/null || exit 1
+HEALTHCHECK --interval=30s --timeout=3s \
+  CMD wget -qO- http://localhost/ >/dev/null || exit 1
