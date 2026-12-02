@@ -1,256 +1,142 @@
+@import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Paleta ChamaTech (azul e branco) */
 :root {
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: #1e293b;
-  background: #f8fafc;
+  /* Paleta ChamaTech (laranja + vidro) */
+  --background: #fff8f3;
+  --foreground: #1c1310;
+  --card: rgba(255, 255, 255, 0.68);
+  --card-foreground: #1c1310;
+  --popover: #ffffff;
+  --popover-foreground: #1c1310;
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+  --primary-dark: #c2410c;
+  --secondary: #ffedd5;
+  --secondary-foreground: #9a3412;
+  --muted: rgba(250, 238, 228, 0.7);
+  --muted-foreground: #78645a;
+  --accent: #ffedd5;
+  --accent-foreground: #9a3412;
+  --destructive: #dc2626;
+  --border: rgba(234, 88, 12, 0.14);
+  --input: rgba(120, 90, 70, 0.22);
+  --ring: #f97316;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --status-aberto: #2563eb;
+  --status-andamento: #f59e0b;
+  --status-resolvido: #16a34a;
+  --status-sla: #dc2626;
 
-  --primary: #1e3a8a;
-  --primary-hover: #1e40af;
-  --primary-light: #eff6ff;
-
-  --text: #1e293b;
-  --text-secondary: #64748b;
-
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-
-  --success: #15803d;
-  --warning: #b45309;
-  --danger: #b91c1c;
-
-  --radius: 10px;
-  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --sidebar: rgba(255, 255, 255, 0.6);
+  --sidebar-foreground: #1c1310;
+  --vidro-sombra: 0 8px 32px rgba(234, 88, 12, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --radius: 0.875rem;
 }
 
-* {
-  box-sizing: border-box;
+.dark {
+  --background: #120c0a;
+  --foreground: #f5ebe4;
+  --card: rgba(38, 26, 21, 0.62);
+  --card-foreground: #f5ebe4;
+  --popover: #1f1612;
+  --popover-foreground: #f5ebe4;
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+  --primary-dark: #ea580c;
+  --secondary: rgba(249, 115, 22, 0.18);
+  --secondary-foreground: #fed7aa;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #b3a197;
+  --accent: rgba(249, 115, 22, 0.16);
+  --accent-foreground: #fed7aa;
+  --border: rgba(255, 237, 213, 0.1);
+  --input: rgba(255, 237, 213, 0.14);
+  --ring: #fb923c;
+  --sidebar: rgba(24, 16, 13, 0.6);
+  --sidebar-foreground: #f5ebe4;
+  --vidro-sombra: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-html {
-  min-width: 320px;
-  min-height: 100%;
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-status-aberto: var(--status-aberto);
+  --color-status-andamento: var(--status-andamento);
+  --color-status-resolvido: var(--status-resolvido);
+  --color-status-sla: var(--status-sla);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--background);
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  margin-top: 0;
-  color: var(--text);
-  font-family: inherit;
-  line-height: 1.3;
-}
-
-h1 {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 16px;
-}
-
-h2 {
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-
-h3 {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-p {
-  margin-top: 0;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: var(--primary);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-input,
-select,
-textarea {
-  max-width: 100%;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-@media (max-width: 768px) {
-  h1 {
-    font-size: 24px;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-
-  h2 {
-    font-size: 20px;
+  html,
+  body,
+  #root {
+    @apply h-full;
   }
-
   body {
-    font-size: 14px;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    /* fundo com "chamas" desfocadas por trás do vidro */
+    background-image:
+      radial-gradient(40rem 30rem at 85% -10%, rgba(251, 146, 60, 0.22), transparent 60%),
+      radial-gradient(35rem 28rem at -5% 110%, rgba(239, 68, 68, 0.12), transparent 60%),
+      radial-gradient(30rem 24rem at 45% 55%, rgba(253, 186, 116, 0.12), transparent 65%);
+    background-attachment: fixed;
   }
 }
 
-
-/* ===== PÁGINA MEU PERFIL ===== */
-
-.perfil-container {
-  width: 100%;
-  max-width: 850px;
-  margin: 24px auto;
+@utility vidro {
+  background-color: var(--card);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--vidro-sombra);
 }
 
-.perfil-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 32px;
-  box-shadow: var(--shadow);
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@utility animate-flutuar {
+  animation: flutuar 3.2s ease-in-out infinite;
+}
+@utility animate-surgir {
+  animation: surgir 0.25s ease-out both;
 }
 
-.perfil-header {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 26px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-}
-
-.perfil-avatar {
-  width: 76px;
-  height: 76px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--primary-light);
-  color: var(--primary);
-  font-size: 25px;
-  font-weight: 700;
-}
-
-.perfil-header h2 {
-  margin-bottom: 4px;
-}
-
-.perfil-header span {
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-
-.perfil-card .form-group {
-  margin-bottom: 22px;
-}
-
-.perfil-card .form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.perfil-card .form-group input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  outline: none;
-  background: var(--surface);
-  color: var(--text);
-}
-
-.perfil-card .form-group input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.10);
-}
-
-.perfil-card .form-group input:disabled {
-  background: #f1f5f9;
-  color: var(--text-secondary);
-  cursor: not-allowed;
-}
-
-.perfil-card .form-group small {
-  display: block;
-  margin-top: 6px;
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.perfil-card .login-button {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.perfil-card .login-button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.perfil-card .success-message {
-  padding: 12px;
-  margin-bottom: 16px;
-  border-radius: 8px;
-  background: #f0fdf4;
-  color: var(--success);
-  font-size: 14px;
-}
-
-@media (max-width: 600px) {
-  .perfil-container {
-    margin: 16px auto;
-  }
-
-  .perfil-card {
-    padding: 22px 18px;
-  }
-
-  .perfil-header {
-    gap: 14px;
-  }
-
-  .perfil-avatar {
-    width: 62px;
-    height: 62px;
-    font-size: 21px;
-  }
+@media print {
+  body { background: #fff !important; }
+  .vidro { backdrop-filter: none !important; box-shadow: none !important; background: #fff !important; }
 }

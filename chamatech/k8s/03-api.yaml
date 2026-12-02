@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ellenfer/chamatech-api:1.0
+          image: ellenfer/chamatech-api:2.0
           imagePullPolicy: IfNotPresent   # usa a imagem carregada no Minikube/kind
           ports:
             - containerPort: 8000

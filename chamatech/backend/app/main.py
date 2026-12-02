@@ -337,3 +337,9 @@ def listar_artigos_faq(
         models.ArtigoFAQ.categoria,
         models.ArtigoFAQ.id
     ).all()
+
+
+# --- Fase 2 (aditivo): Chama.AI, lembretes, base de conhecimento com IA, implantações, treinamentos, agenda ---
+from .extras import router as extras_router  # noqa: E402
+
+app.include_router(extras_router)

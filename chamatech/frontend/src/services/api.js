@@ -6,7 +6,23 @@ import { API_URL } from "../config";
 const TOKEN_KEY = "chamatech_token";
 const USUARIO_KEY = "chamatech_usuario";
 
-async function requisicao(caminho, { metodo = "GET", corpo } = {}) {
+// Traduz os erros de validação do FastAPI (422) em mensagens por campo.
+const CAMPOS = { nome: "Nome", email: "E-mail", senha: "Senha", titulo: "Título", descricao: "Descrição", texto: "Comentário", prioridade: "Prioridade", status: "Status" };
+
+function mensagemValidacao(erros) {
+  const linhas = erros.map((e) => {
+    const campo = e.loc?.at(-1);
+    const nome = CAMPOS[campo] ?? campo ?? "Campo";
+    if (campo === "email") return "E-mail inválido. Use um endereço real (domínios como .test ou .local não são aceitos).";
+    if (e.type === "string_too_short") return `${nome}: mínimo de ${e.ctx?.min_length} caracteres.`;
+    if (e.type === "string_too_long") return `${nome}: máximo de ${e.ctx?.max_length} caracteres.`;
+    if (e.type === "missing") return `${nome}: campo obrigatório.`;
+    return `${nome}: valor inválido.`;
+  });
+  return [...new Set(linhas)].join("\n") || "Dados inválidos. Revise os campos.";
+}
+
+export async function requisicao(caminho, { metodo = "GET", corpo } = {}) {
   const headers = { "Content-Type": "application/json" };
   const token = localStorage.getItem(TOKEN_KEY);
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -42,7 +58,7 @@ async function requisicao(caminho, { metodo = "GET", corpo } = {}) {
     const detalhe = dados?.detail;
     throw new Error(
       Array.isArray(detalhe)
-        ? "Dados inválidos. Revise os campos."
+        ? mensagemValidacao(detalhe)
         : detalhe || `Erro ${resposta.status} ao falar com o servidor.`
     );
   }

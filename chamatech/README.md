@@ -31,19 +31,34 @@
 
 O **ChamaTech** permite que clientes abram chamados de suporte e que atendentes os gerenciem em um único lugar, com acompanhamento de status, prazos (SLA) e uma base de conhecimento para autoatendimento.
 
+Na versão atual (branch `front-v2`), o portal ganhou uma interface nova em tons de laranja com efeito de vidro, o assistente **Chama.AI** e módulos de gestão (relatórios, agenda, implantações, treinamentos, acesso e métricas). A API recebeu apenas **adições** (rotas e tabelas novas); nenhum dado, rota ou contrato existente foi alterado.
+
 ### Funcionalidades
 
 **Essenciais (MVP)**
-- [ ] Cadastro e login de usuários (cliente e atendente)
-- [ ] CRUD de chamados (título, descrição, prioridade, status)
-- [ ] Comentários e respostas nos chamados
-- [ ] Endpoints de saúde (`/health`) e de métricas (`/metrics`)
+- [x] Cadastro e login de usuários (cliente e atendente)
+- [x] CRUD de chamados (título, descrição, prioridade, status)
+- [x] Comentários e respostas nos chamados
+- [x] Endpoints de saúde (`/health`) e de métricas (`/metrics`)
 
 **Diferenciais**
-- [ ] Portal de FAQ com busca de artigos (autoatendimento)
-- [ ] Dashboard com chamados por status e tempo médio de resposta
-- [ ] Chatbot por regras (palavras-chave) para dúvidas frequentes
-- [ ] Notificação por e-mail (MailHog em ambiente de teste)
+- [x] Portal de FAQ com busca de artigos (autoatendimento) — agora com sugestões de artigos geradas pelo Chama.AI
+- [x] Dashboard com chamados por status e tempo médio de resposta — com SLA, gráfico semanal e ranking por cliente
+- [x] Chatbot por regras (palavras-chave) para dúvidas frequentes — evoluiu para o assistente **Chama.AI**
+- [ ] Notificação por e-mail (MailHog em ambiente de teste) — hoje as notificações aparecem no próprio portal
+
+**Implementado na fase 2 (branch `front-v2`)**
+- [x] Front-end refeito com React + Tailwind CSS + shadcn/ui, sidebar recolhível, busca global (Ctrl+K), notificações, breadcrumbs e modo escuro
+- [x] Fila de chamados em tabela (filtros, ordenação, paginação) e em kanban (arrastar muda o status)
+- [x] Detalhe do chamado com linha do tempo, comentários e histórico
+- [x] SLA calculado por prioridade (alta 8h, média 24h, baixa 72h) e tempo médio de resolução
+- [x] Clientes: lista e ficha com os chamados de cada solicitante
+- [x] Chama.AI: lembretes, anotações importantes, abrir/consultar chamados, organizar a fila e responder pela base de conhecimento
+- [x] Base de conhecimento com rascunhos de artigos gerados pelo Chama.AI e publicados após revisão
+- [x] Relatórios mensais (PDF pela impressão), Agenda, Implantações (kanban), Treinamentos, Acesso e perfis e Métricas (Grafana/Prometheus)
+- [x] Página de login redesenhada com chama animada em SVG e fundo animado
+- [ ] Login com Microsoft Entra ID e sincronização com o Outlook (dependem de um app registrado no Azure)
+- [ ] Atribuição de técnico, anexos e contatos/ambiente do cliente (dependem de endpoints novos na API)
 
 ---
 
@@ -58,14 +73,18 @@ flowchart LR
     A --> D[(PostgreSQL)]
     P[Prometheus] -- coleta /metrics --> A
     G[Grafana] --> P
+    A -. opcional .-> C[Claude API - Chama.AI]
 ```
+
+O Chama.AI roda dentro da API (`backend/app/extras/`). Sem chave configurada ele funciona em **modo demo** (regras em português, sem custo); com `ANTHROPIC_API_KEY` ele passa a usar a Claude API, inclusive com pesquisa na web para criar artigos.
 
 ### Tecnologias
 
 | Camada | Tecnologia |
 |---|---|
 | Backend | Python + FastAPI |
-| Frontend | HTML, CSS, JavaScript + Nginx |
+| Frontend | React 19 + Vite, Tailwind CSS v4, shadcn/ui, Recharts, TanStack Table + Nginx |
+| Assistente de IA | Chama.AI (modo demo por regras; Claude API opcional) |
 | Banco de dados | PostgreSQL (imagem oficial do Docker Hub) |
 | Contêineres | Docker e Docker Compose |
 | Orquestração | Kubernetes (Deployment, Service, ConfigMap, Secret, HPA) |
@@ -83,7 +102,13 @@ chamatech/
 ├── .env.example
 ├── docs/                 # UML e decisões de arquitetura
 ├── backend/              # código da API + Dockerfile
+│   └── app/extras/       # fase 2: Chama.AI, lembretes, implantações, treinamentos, agenda
 ├── frontend/             # interface + Dockerfile
+│   ├── public/brand/     # logos da ChamaTech e mascote do Chama.AI
+│   └── src/
+│       ├── components/   # ui/ (shadcn), layout/ (sidebar, header) e brand/
+│       ├── features/     # um módulo por pasta: dashboard, chamados, clientes, chama-ai...
+│       └── services/     # comunicação com a API (inalterada)
 ├── k8s/                  # manifestos Kubernetes
 ├── observability/        # prometheus.yml e dashboards do Grafana
 └── .github/workflows/    # pipeline de CI
@@ -114,6 +139,16 @@ docker compose up --build
 | Prometheus | http://localhost:9090 |
 | Grafana | http://localhost:3000 |
 
+Para reconstruir só a API e o front depois de mudanças no código:
+
+```bash
+docker compose up -d --build api frontend
+```
+
+Contas de teste criadas automaticamente em ambiente de desenvolvimento: `cliente@chamatech.com` e `atendente@chamatech.com` (senha `123456`).
+
+O Chama.AI funciona sem configuração (modo demo). Para usar a Claude API, preencha `ANTHROPIC_API_KEY` no `.env`.
+
 ### Com Kubernetes
 
 ```bash
@@ -130,6 +165,7 @@ A API é executada em um Deployment com múltiplas réplicas e um HorizontalPodA
 - A API expõe métricas em `/metrics` (requisições, latência e erros).
 - O Prometheus coleta essas métricas periodicamente.
 - O Grafana exibe os dashboards em `observability/grafana/`.
+- No portal, a página **Métricas** (perfil atendente) dá acesso direto ao Grafana e ao Prometheus.
 
 ---
 
@@ -137,22 +173,24 @@ A API é executada em um Deployment com múltiplas réplicas e um HorizontalPodA
 
 ### Isadora — Frontend, UML e coordenação do repositório
 - [ ] Criar o repositório privado, o quadro Kanban e organizar as branches
-- [ ] Construir as telas: login, lista e detalhe de chamados, FAQ e dashboard
-- [ ] Integrar o frontend com a API
+- [x] Construir as telas: login, lista e detalhe de chamados, FAQ e dashboard
+- [x] Integrar o frontend com a API
 - [ ] Elaborar o diagrama de arquitetura em UML (componentes, implantação e casos de uso)
 
 ### Ellen — Dockerfiles, Docker Compose e Kubernetes
-- [ ] Escrever o Dockerfile do backend
-- [ ] Escrever o Dockerfile do frontend (Nginx)
-- [ ] Criar o `docker-compose.yml` (API, banco, frontend, Prometheus e Grafana)
-- [ ] Escrever os manifestos Kubernetes (Deployment, Service, ConfigMap, Secret e HPA)
+- [x] Escrever o Dockerfile do backend
+- [x] Escrever o Dockerfile do frontend (Nginx)
+- [x] Criar o `docker-compose.yml` (API, banco, frontend, Prometheus e Grafana)
+- [x] Escrever os manifestos Kubernetes (Deployment, Service, ConfigMap, Secret e HPA)
+- [x] Refazer o front-end (tema laranja, shadcn/ui, kanban, SLA, clientes) e redesenhar a página de login
+- [x] Implementar o Chama.AI e os módulos de gestão (rotas e tabelas novas na API, sem alterar as existentes)
 
 ### Ana Clara — Backend, Banco de Dados e Observabilidade
-- [ ] Modelar o banco de dados (usuários, chamados, comentários e artigos de FAQ)
-- [ ] Implementar a API: autenticação e CRUD de chamados
-- [ ] Criar os endpoints `/health` e `/metrics`
-- [ ] Configurar o Prometheus e os dashboards do Grafana
-- [ ] Criar o pipeline de CI com GitHub Actions
+- [x] Modelar o banco de dados (usuários, chamados, comentários e artigos de FAQ)
+- [x] Implementar a API: autenticação e CRUD de chamados
+- [x] Criar os endpoints `/health` e `/metrics`
+- [x] Configurar o Prometheus e os dashboards do Grafana
+- [x] Criar o pipeline de CI com GitHub Actions
 
 ### Tarefas coletivas
 - [ ] Convidar `wagnerpequeno-sudo` para o repositório privado
@@ -169,6 +207,8 @@ A API é executada em um Deployment com múltiplas réplicas e um HorizontalPodA
 | `main` | Versão estável, pronta para entrega |
 | `develop` | Integração das funcionalidades |
 | `feature/<nome>` | Uma branch por tarefa |
+| `integracao` | Integração atual do frontend, backend e infraestrutura |
+| `front-v2` | Novo front-end, Chama.AI e módulos de gestão (Pull Request #4 para `integracao`) |
 
 **Regras do grupo**
 1. Nunca commitar direto na `main`.
@@ -189,6 +229,7 @@ A API é executada em um Deployment com múltiplas réplicas e um HorizontalPodA
 | CRUD de chamados e frontend integrados | Isadora e Ana Clara | 02/12/2026 |
 | Prometheus e Grafana | Ana Clara e Ellen | 03/12/2026 |
 | Manifestos Kubernetes e HPA | Ellen | 04/12/2026 |
+| Novo front-end, Chama.AI, módulos de gestão e novo login (PR #4) | Ellen | 02/12/2026 ✅ |
 | Diagrama UML e documentação final | Isadora | 07/12/2026 |
 | Ensaio geral da apresentação | Todas | 08/12/2026 |
 | **Apresentação final** | Todas | **09/12/2026** |
@@ -202,6 +243,12 @@ A API é executada em um Deployment com múltiplas réplicas e um HorizontalPodA
 - Prometheus Docs — https://prometheus.io/docs
 - Grafana Docs — https://grafana.com/docs
 - FastAPI Docs — https://fastapi.tiangolo.com
+- React Docs — https://react.dev
+- Tailwind CSS Docs — https://tailwindcss.com/docs
+- shadcn/ui — https://ui.shadcn.com
+- Recharts — https://recharts.org
+- TanStack Table — https://tanstack.com/table
+- Claude API Docs — https://docs.claude.com
 
 ---
 
