@@ -17,7 +17,7 @@ services:
 
   api:
     build: ./backend
-    image: ellenfer/chamatech-api:1.0        # imagem publicada no Docker Hub
+    image: ellenfer/chamatech-api:2.0        # imagem publicada no Docker Hub (v2)
     container_name: chamatech-api
     environment:
       APP_ENV: ${APP_ENV}
@@ -33,7 +33,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: ellenfer/chamatech-frontend:1.1   # imagem publicada no Docker Hub
+    image: ellenfer/chamatech-frontend:2.0   # imagem publicada no Docker Hub (v2)
     container_name: chamatech-frontend
     ports:
       - "8080:80"
