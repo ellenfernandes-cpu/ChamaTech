@@ -23,6 +23,7 @@ services:
       APP_ENV: ${APP_ENV}
       DATABASE_URL: ${DATABASE_URL}
       SECRET_KEY: ${SECRET_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # opcional: vazio = Chama.AI em modo demo
     ports:
       - "8000:8000"
     depends_on:
