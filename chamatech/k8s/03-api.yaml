@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: chamatech-api:latest
+          image: ellenfer/chamatech-api:1.0
           imagePullPolicy: IfNotPresent   # usa a imagem carregada no Minikube/kind
           ports:
             - containerPort: 8000
@@ -27,6 +27,8 @@ spec:
               valueFrom: { configMapKeyRef: { name: chamatech-config, key: APP_ENV } }
             - name: DATABASE_URL
               valueFrom: { secretKeyRef: { name: chamatech-secret, key: DATABASE_URL } }
+            - name: SECRET_KEY
+              valueFrom: { secretKeyRef: { name: chamatech-secret, key: SECRET_KEY } }
           resources:                # obrigatório para o HPA calcular o uso de CPU
             requests:
               cpu: 100m

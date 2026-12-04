@@ -16,6 +16,8 @@ metadata:
   namespace: chamatech
 spec:
   replicas: 1
+  strategy:
+    type: Recreate     # nunca deixa dois Postgres usando o mesmo disco
   selector:
     matchLabels: { app: db }
   template:

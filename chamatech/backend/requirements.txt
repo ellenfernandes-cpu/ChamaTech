@@ -1,4 +1,9 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-prometheus-client==0.21.1
-psycopg[binary]==3.2.3
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+pydantic[email]
+prometheus-client

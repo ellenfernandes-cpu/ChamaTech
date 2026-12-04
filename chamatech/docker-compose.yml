@@ -17,11 +17,12 @@ services:
 
   api:
     build: ./backend
-    image: chamatech-api:latest
+    image: ellenfer/chamatech-api:1.0        # imagem publicada no Docker Hub
     container_name: chamatech-api
     environment:
       APP_ENV: ${APP_ENV}
       DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
     ports:
       - "8000:8000"
     depends_on:
@@ -31,7 +32,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: chamatech-frontend:latest
+    image: ellenfer/chamatech-frontend:1.1   # imagem publicada no Docker Hub
     container_name: chamatech-frontend
     ports:
       - "8080:80"

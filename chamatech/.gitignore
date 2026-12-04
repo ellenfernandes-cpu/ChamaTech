@@ -12,3 +12,11 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# Bancos de dados locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Cópias de segurança locais
+*.bak*
